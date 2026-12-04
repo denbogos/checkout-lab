@@ -38,7 +38,7 @@ test('score event labels are localized in English',()=>{
 
 test('service worker caches only successful same-origin responses',()=>{
  const source=readFileSync(resolve(root,'sw.js'),'utf8');
- assert.match(source,/CACHE=`\$\{CACHE_PREFIX\}v3\.6\.0`/);
+ assert.match(source,/CACHE=`\$\{CACHE_PREFIX\}v3\.7\.0`/);
  assert.match(source,/url\.origin!==self\.location\.origin/);
  assert.match(source,/response\?\.status===200&&response\.type==='basic'/);
  assert.match(source,/path\.startsWith\('\/en\/'\)\?'\/en\/index\.html':'\/index\.html'/);
@@ -88,5 +88,6 @@ test('every checkout page 2–170 exists in both languages and matches the app r
 
 test('sitemap lists every checkout page in both languages',()=>{
  const sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
- for(const url of ['https://checkoutlab.ru/checkout/121.html','https://checkoutlab.ru/en/checkout/121.html','https://checkoutlab.ru/darts-terms.html'])assert.match(sitemap,new RegExp(`<loc>${url.replace(/[.]/g,'\\.')}</loc>`));
+ for(const url of ['https://checkoutlab.ru/checkout/121.html','https://checkoutlab.ru/en/checkout/121.html','https://checkoutlab.ru/darts-terms.html','https://checkoutlab.ru/darts-scoring.html','https://checkoutlab.ru/en/darts-average.html'])assert.match(sitemap,new RegExp(`<loc>${url.replace(/[.]/g,'\\.')}</loc>`));
+ assert.equal(existsSync(resolve(root,'llms.txt')),true,'llms.txt exists');
 });

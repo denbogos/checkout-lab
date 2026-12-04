@@ -20,7 +20,7 @@ const exact={
 'Настройки':'Settings','Меню':'Menu','Сменить тему':'Switch theme','Светлая тема':'Light theme','Тёмная тема':'Dark theme',
 'Режим у мишени':'At-the-board mode','Звук':'Sound','Вибрация':'Vibration','Экран не гаснет':'Keep screen awake','вкл':'on','выкл':'off','да':'yes','нет':'no','ВКЛ':'ON','ВЫКЛ':'OFF',
 'ДАРТС БЕЗ ЛИШНЕГО':'DARTS. NOTHING EXTRA.','Бросай.':'Throw.','Мы посчитаем.':'We’ll score it.','Счётчик для дартса 301/501: точные закрытия, Double Out, до 8 игроков. Работает без интернета.':'Darts scorer for 301/501: accurate checkouts, Double Out, up to 8 players. Works offline.',
-'Продолжить текущий матч':'Continue current match','Выбери игру':'Choose game','Double Out включён':'Double Out enabled','СВОЯ':'CUSTOM','очков':'points','режим':'mode','Начальный счёт':'Starting score',
+'Продолжить текущий матч':'Continue current match','Выбери игру':'Choose game','Double Out включён':'Double Out enabled','СВОЙ':'CUSTOM','очков':'points','режим':'mode','Начальный счёт':'Starting score',
 'Добавь игроков':'Add players','От одного до восьми':'One to eight players','Добавить игрока':'Add player','Легов для победы':'Legs to win','⚙ Double Out · Bull разрешён':'⚙ Double Out · Bull allowed','НАЧАТЬ МАТЧ':'START MATCH',
 'Игрок':'Player','Соперник':'Opponent','ХОД:':'TURN:','Последний':'Last','ИГРОКИ':'PLAYERS','НАЖМИ ДЛЯ ВЫХОДА':'TAP FOR CHECKOUT','Текущий ход':'Current turn','Показать выход на закрытие':'Show checkout route','ХОД':'TURN','ПРОСМОТР':'PREVIEW','ОЧЕРЕДЬ':'UP NEXT','СЛЕДУЮЩИЙ':'NEXT',
 'ВЫХОД ИГРОКА':'PLAYER CHECKOUT','ВЫХОД НА ЗАКРЫТИЕ':'CHECKOUT','ЗАКРЫТИЯ НЕТ':'NO CHECKOUT','ПОДГОТОВКА':'SETUP','Набирай максимум':'Score maximum','ПОСЛЕДНИЙ':'LAST','Матч только начался':'Match just started','История ›':'History ›',
@@ -62,7 +62,17 @@ const exact={
 'Все матчи':'All matches','Очистить историю':'Clear history','Здесь появится статистика после первого завершённого матча.':'Statistics appear here after your first finished match.','Матчей':'Matches','Побед':'Wins','Средний':'Average','Лучший':'Best','Закрытие':'Checkout','Последние матчи':'Recent matches',
 'начинал лег':'started leg','БРОСАЕТ':'THROWING','Леги':'Legs','Последний':'Last','Счёт':'Score','Лучшее закрытие':'Best checkout','лучшее закрытие':'best checkout','Дротиков в леге':'Darts this leg','Далее:':'Next:','История':'History',
 'МАРШРУТ НА МИШЕНИ':'ROUTE ON THE BOARD','КУДА ЦЕЛИТЬСЯ':'WHERE TO AIM','МИШЕНЬ':'BOARD','ОСТАТОК':'REMAINING','Запасные:':'Alternatives:','Бросает':'Throwing','Просмотр:':'Preview:','История матча':'Match history','Закрыть историю':'Close history','Закрыть настройки':'Close settings','Введите число от 61 до 170.':'Enter a number from 61 to 170.','Удалить цифру':'Delete digit','Вернуть отменённый подход':'Redo visit',
-'Основная навигация':'Main navigation'
+'Основная навигация':'Main navigation',
+'Начинал лег':'Started leg',
+'Тест голоса диктора':'Test caller voice',
+'Проверить выбранный голос («180!»)':'Preview selected voice (“180!”)',
+'Установить приложение':'Install app',
+'Добавить Checkout Lab на главный экран':'Add Checkout Lab to your home screen',
+'первые 9':'first 9 avg',
+'закрытия':'checkout %',
+'закрытия %':'checkout %',
+'Очки и сектора мишени':'Dartboard scoring',
+'Калькулятор среднего набора':'3-dart average calculator'
 };
 
 function detect(){
@@ -124,6 +134,7 @@ function dynamic(s){
  if((m=s.match(/^Звук: (вкл|выкл)$/)))return `Sound: ${m[1]==='вкл'?'on':'off'}`;
  if((m=s.match(/^Вибрация: (вкл|выкл)$/)))return `Vibration: ${m[1]==='вкл'?'on':'off'}`;
  if((m=s.match(/^Экран не гаснет: (да|нет)$/)))return `Keep screen awake: ${m[1]==='да'?'yes':'no'}`;
+ if((m=s.match(/^закрытия \((\d+)\/(\d+)\)$/)))return `checkout (${m[1]}/${m[2]})`;
  return s;
 }
 function tr(s){
