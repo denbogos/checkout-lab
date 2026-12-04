@@ -28,8 +28,8 @@ const T={
 
 // Footer with links to every guide, so each page passes weight to the articles.
 const FOOT={
- ru:['Полезное',[['darts-for-beginners.html','Как играть в дартс'],['darts-rules.html','Правила 501'],['double-out.html','Double Out'],['darts-cricket.html','Крикет'],['darts-games.html','Shanghai и Killer'],['darts-training.html','Тренировки'],['darts-tournament.html','Турнирная сетка'],['darts-board-size.html','Высота мишени'],['darts-choose.html','Выбор дротиков'],['checkout-table.html','Таблица закрытий'],['checkout-calculator.html','Калькулятор закрытий'],['darts-terms.html','Термины']]],
- en:['Guides',[['darts-for-beginners.html','How to play darts'],['darts-rules.html','501 rules'],['double-out.html','Double Out'],['darts-cricket.html','Cricket'],['darts-games.html','Shanghai and Killer'],['darts-training.html','Practice games'],['darts-tournament.html','Tournament bracket'],['darts-board-size.html','Dartboard height'],['darts-choose.html','Choosing darts'],['checkout-table.html','Checkout table'],['checkout-calculator.html','Checkout calculator'],['darts-terms.html','Darts terms']]]
+ ru:['Полезное',[['darts-for-beginners.html','Как играть в дартс'],['darts-rules.html','Правила 501'],['double-out.html','Double Out'],['darts-scoring.html','Очки мишени'],['darts-average.html','Средний набор'],['darts-cricket.html','Крикет'],['darts-games.html','Shanghai и Killer'],['darts-training.html','Тренировки'],['darts-tournament.html','Турнирная сетка'],['darts-board-size.html','Высота мишени'],['darts-choose.html','Выбор дротиков'],['checkout-table.html','Таблица закрытий'],['checkout-calculator.html','Калькулятор закрытий'],['darts-terms.html','Термины']]],
+ en:['Guides',[['darts-for-beginners.html','How to play darts'],['darts-rules.html','501 rules'],['double-out.html','Double Out'],['darts-scoring.html','Dartboard scoring'],['darts-average.html','3-Dart Average'],['darts-cricket.html','Cricket'],['darts-games.html','Shanghai and Killer'],['darts-training.html','Practice games'],['darts-tournament.html','Tournament bracket'],['darts-board-size.html','Dartboard height'],['darts-choose.html','Choosing darts'],['checkout-table.html','Checkout table'],['checkout-calculator.html','Checkout calculator'],['darts-terms.html','Darts terms']]]
 };
 function footer(lang,home){const [cap,links]=FOOT[lang];return `<nav class="seo-foot" aria-label="${cap}"><span>${cap}:</span>${links.map(([h,t])=>`<a href="${home}${h}">${t}</a>`).join('')}<a href="${home}">${lang==='ru'?'Счётчик дартса':'Darts scorer'}</a></nav>`;}
 
@@ -43,14 +43,28 @@ function page({lang,path,altPath,title,description,body,jsonld=[]}){
  return `<!doctype html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111316"><meta name="robots" content="index,follow">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${path}"><link rel="alternate" hreflang="ru" href="${SITE}${ru}"><link rel="alternate" hreflang="en" href="${SITE}${en}"><link rel="alternate" hreflang="x-default" href="${SITE}${ru}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Checkout Lab"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:locale" content="${t.locale}">
-<meta property="og:image" content="${SITE}og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t.ogAlt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}og-image.jpg">
-<link rel="icon" href="${root}favicon-48.png" type="image/png" sizes="48x48"><link rel="stylesheet" href="${root}styles.css"><link rel="stylesheet" href="${root}seo.css"><script src="/metrika.js" async></script>
+<meta property="og:type" content="article"><meta property="og:site_name" content="Checkout Lab"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:locale" content="${t.locale}"><meta property="og:locale:alternate" content="${lang==='ru'?'en_US':'ru_RU'}">
+<meta property="og:image" content="${SITE}og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t.ogAlt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${SITE}og-image.jpg">
+<link rel="icon" href="${root}favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="${root}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${root}icon-192.png"><link rel="stylesheet" href="${root}styles.css"><link rel="stylesheet" href="${root}seo.css"><script src="/metrika.js" async></script>
 ${jsonld.map(j=>`<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head><body><nav class="seo-nav"><a class="brand" href="${home}" aria-label="Checkout Lab"><span class="brand-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="brand-name">Checkout<b>Lab</b></span></a><div class="seo-links">${links}</div><a class="lang" href="${langHref}">${t.lang}</a></nav>
 <main class="seo-content">${body}</main>${footer(lang,home)}</body></html>
 `;
 }
+
+const BOARD_ORDER=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+function boardSvg(route=[]){
+ const labels=new Set(route.map(h=>h.label)),nums=new Set(route.filter(h=>h.number>=1&&h.number<=20).map(h=>h.number));
+ const f=n=>Math.round(n*100)/100,pt=(r,a)=>[f(r*Math.sin(a)),f(-r*Math.cos(a))];
+ const arc=(r1,r2,a1,a2)=>{const[x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1);return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`;};
+ let out='';
+ BOARD_ORDER.forEach((n,i)=>{const a1=(i-.5)*Math.PI/10,a2=(i+.5)*Math.PI/10,odd=i%2?'b':'a';
+  for(const [r1,r2,k] of [[16,58,'S'],[58,64,'T'],[64,95,'S'],[95,100,'D']]){const lab=`${k}${n}`,hit=labels.has(lab);out+=`<path class="${hit?`db-hit ${k==='T'?'db-hit-t':k==='D'?'db-hit-d':'db-hit-s'}`:k==='S'?`db-s${odd}`:`db-r${odd}`}" d="${arc(r1,r2,a1,a2)}"/>`;}
+  const [tx,ty]=pt(110,i*Math.PI/10);out+=`<text class="db-num${nums.has(n)?' on':''}" x="${tx}" y="${ty}">${n}</text>`;});
+ out+=`<circle class="${labels.has('25')?'db-hit db-hit-s':'db-outer'}" r="16"/><circle class="${labels.has('BULL')?'db-hit db-hit-d':'db-bull'}" r="6.5"/>`;
+ return `<svg class="dartboard" viewBox="-122 -122 244 244" aria-hidden="true" focusable="false">${out}</svg>`;
+}
+const POPULAR_CO=[170,167,164,161,160,141,132,121,120,100,81,64,50,40,32];
 
 /* ---------- checkout pages ---------- */
 const hitClass=h=>h.isTreble?'treble':h.isDouble?(h.label==='BULL'?'bull-hit':'double'):h.label==='BULL'?'bull-hit':'single-hit';
@@ -108,9 +122,15 @@ function checkoutPage(n,lang){
  }
  const near=[];for(let k=Math.max(2,n-5);k<=Math.min(170,n+5);k++)if(k!==n)near.push(k);
  const prev=n>2?n-1:null,next=n<170?n+1:null;
- const body=`<section class="hero co-hero"><div><span class="eyebrow">CHECKOUT · DOUBLE OUT</span><h1>${ru?`Закрытие ${n}`:`${n} checkout`}</h1>${hero}<div class="seo-actions"><a class="seo-primary" href="../${ru?'':'../en/'}">${ru?'Открыть счётчик':'Open scorer'}</a><a class="seo-secondary" href="../checkout-table.html#score-${n}">${ru?'Таблица 2–170':'Table 2–170'}</a></div></div></section>
+ const boardRoute=bogey?(app.preparation(n)?.hit?[app.preparation(n).hit]:[]):main;
+ const boardCard=`<aside class="seo-card co-board">${boardSvg(boardRoute)}<small>${bogey?(ru?'Подготовка подхода':'Next-visit setup'):(ru?'Маршрут на мишени':'Route on the dartboard')}</small></aside>`;
+ const popHtml=`<div class="co-popular"><h2>${ru?'Популярные закрытия':'Popular checkouts'}</h2><div class="co-chips">${POPULAR_CO.map(k=>`<a href="./${k}.html"${k===n?' aria-current="page"':''}>${k}</a>`).join('')}</div></div>`;
+ const homeHref='../';
+ const tblHref='../checkout-table.html';
+ const body=`<section class="hero co-hero"><div><span class="eyebrow">CHECKOUT · DOUBLE OUT</span><h1>${ru?`Закрытие ${n}`:`${n} checkout`}</h1>${hero}<div class="seo-actions"><a class="seo-primary" href="${homeHref}">${ru?'Открыть счётчик':'Open scorer'}</a><a class="seo-secondary" href="${tblHref}#score-${n}">${ru?'Таблица 2–170':'Table 2–170'}</a><a class="seo-secondary" href="${homeHref}?train=c121">${ru?'Тренировать 121':'Practise 121'}</a></div></div>${boardCard}</section>
 <section>${steps}${alts}
 <nav class="co-nav" aria-label="${ru?'Соседние остатки':'Nearby scores'}">${prev?`<a class="seo-secondary" href="./${prev}.html">← ${prev}</a>`:'<span></span>'}<div class="co-chips">${near.map(k=>`<a href="./${k}.html">${k}</a>`).join('')}</div>${next?`<a class="seo-secondary" href="./${next}.html">${next} →</a>`:'<span></span>'}</nav>
+${popHtml}
 <h2>${ru?'Вопросы':'FAQ'}</h2><div class="seo-grid">${faq.map(([q,a])=>`<article class="seo-card"><h3>${esc(q)}</h3><p>${esc(a)}</p></article>`).join('')}</div></section>`;
  const jsonld=[
   {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
@@ -119,6 +139,7 @@ function checkoutPage(n,lang){
    {'@type':'ListItem',position:3,name:String(n),item:SITE+path}]},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
  ];
+ if(!bogey){jsonld.push({'@context':'https://schema.org','@type':'HowTo',name:ru?`Как закрыть ${n} в дартсе`:`How to check out ${n} in darts`,totalTime:'PT10S',step:main.map((h,i)=>({'@type':'HowToStep',position:i+1,name:h.label,text:describe(h,lang)}))});}
  return page({lang,path,altPath,title,description,body,jsonld});
 }
 
@@ -302,7 +323,8 @@ const GUIDES={
    cta:[['./?mode=501','Играть в 501'],['./double-out.html','Double Out подробно']],
    aside:'<h3>Суть игры</h3><p>Свести счёт с 501 ровно к нулю быстрее соперника. Последний дротик — в удвоение или Bull.</p>',
    sections:['<h2>Основные правила</h2><div class="seo-grid">'+[['Кто начинает','Право первого броска разыгрывают броском в центр: чей дротик ближе к Bull, тот начинает. Дальше леги начинают по очереди.'],['Подход','Игрок бросает три дротика, сумма вычитается из остатка. Дротик, отскочивший или упавший, не засчитывается и не перебрасывается.'],['Перебор (bust)','Если остаток стал меньше нуля, равен 1 или ноль без удвоения — подход аннулируется, счёт возвращается.'],['Закрытие','Партию заканчивает попадание, после которого остаток ровно 0, причём в удвоение или Bull (50).']].map(card).join('')+'</div>',
-    '<h2>Леги и сеты</h2><p>Одна партия от 501 до нуля — <strong>лег</strong>. Матч играют до нужного числа выигранных легов, например «до 3». На больших турнирах леги объединяют в <strong>сеты</strong>: сет — до 3 легов, матч — до 3–7 сетов. В Checkout Lab можно выбрать и леги, и сеты.</p>',
+    '<h2>Как считать очки в дартсе 501</h2><p>За подход можно бросить до трёх дротиков. Сложите очки за попадания и вычтите сумму из текущего остатка.</p><p>Например, при остатке 501 вы попали в T20, одиночный сектор 20 и сектор 5. T20 даёт 60 очков, поэтому подход приносит 85: <strong>501 − (60 + 20 + 5) = 416</strong>.</p><p><a href="./">Открыть счётчик очков</a></p>',
+'<h2>Леги и сеты</h2><p>Одна партия от 501 до нуля — <strong>лег</strong>. Матч играют до нужного числа выигранных легов, например «до 3». На больших турнирах леги объединяют в <strong>сеты</strong>: сет — до 3 легов, матч — до 3–7 сетов. В Checkout Lab можно выбрать и леги, и сеты.</p>',
     '<h2>Спорные ситуации</h2><div class="seo-grid three">'+[['Дротик на проволоке','Засчитывается сектор, в котором воткнулось остриё.'],['Наступил за линию','Бросок с заступом не засчитывается.'],['Дротик в дротике','Если дротик воткнулся в другой дротик и остался там — очки не засчитываются.']].map(card).join('')+'</div>',
     '<h2>Варианты</h2><p><strong>301</strong> — короткая версия, часто с Double In: очки начинают считаться после попадания в удвоение. Подробнее: <a href="./darts-301.html">счётчик 301</a>, <a href="./darts-games.html">другие игры</a>.</p>'],
    faq:[['Как начинается игра в 501?','Каждый игрок начинает с 501. Кто начинает первый лег, решают броском в центр.'],['Что будет, если остался 1?','Это перебор: закрыть 1 нельзя, подход не засчитывается.'],['Сколько легов в матче?','Сколько договоритесь: обычно до 3, 5 или 7 легов. На турнирах — сеты по 3 лега.'],['Засчитывается ли отскочивший дротик?','Нет, он не приносит очков и не перебрасывается.']]},
@@ -315,6 +337,50 @@ const GUIDES={
     '<h2>Disputed darts</h2><div class="seo-grid three">'+[['On the wire','The segment where the point is embedded counts.'],['Foot over the oche','A dart thrown while over the line does not count.'],['Robin Hood','A dart stuck in another dart scores nothing.']].map(card).join('')+'</div>',
     '<h2>Variants</h2><p><strong>301</strong> is the shorter version, often with Double In: scoring starts after hitting a double. See the <a href="./darts-301.html">301 scorer</a> and <a href="./darts-games.html">other games</a>.</p>'],
    faq:[['How does a game of 501 start?','Everyone starts on 501; throw for the bull to decide who starts the first leg.'],['What happens with 1 left?','It is a bust: 1 cannot be finished, so the visit does not count.'],['How many legs in a match?','Whatever you agree — best of 3, 5 or 7 legs is common. Tournaments use sets of 3 legs.'],['Does a bounce-out count?','No — it scores nothing and is not re-thrown.']]}
+ },
+ 'darts-scoring.html':{
+  ru:{title:'Сектора и очки на мишени дартса: схема и таблица | Checkout Lab',description:'Как устроена мишень для дартса и как считаются очки: схема секторов по кругу, утроения T20, удвоения, Bull (50 и 25) и максимум 180.',
+   eyebrow:'МИШЕНЬ · СЕКТОРА · ОЧКИ',h1:'Очки на мишени дартса',lead:'Порядок цифр на мишени не случайный — рядом с крупными секторами стоят маленькие. Разберём стоимость каждой зоны мишени: одиночный, удвоение, утроение и Bull.',
+   cta:[['./','Открыть счётчик'],['./darts-board-size.html','Высота и размеры']],
+   aside:`${boardSvg([])}<small style="display:block;margin-top:8px;text-align:center">Стандартная мишень: 20 сверху, по часовой: 20-1-18-4…</small>`,
+   sections:[
+    '<h2>Стоимость зон мишени</h2><div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>Зона</th><th>Обозначение</th><th>Очки</th><th>Пример (сектор 20)</th></tr></thead><tbody><tr><td>Одиночный сектор</td><td>S (Single)</td><td>Число сектора</td><td>S20 = 20</td></tr><tr><td>Внешнее узкое кольцо</td><td>D (Double)</td><td>Число × 2</td><td>D20 = 40</td></tr><tr><td>Внутреннее узкое кольцо</td><td>T (Treble)</td><td>Число × 3</td><td>T20 = 60</td></tr><tr><td>Внешний Bull (зелёный)</td><td>25</td><td>25 очков</td><td>25</td></tr><tr><td>Центр Bull (красный)</td><td>BULL (D25)</td><td>50 очков (считается удвоением)</td><td>BULL = 50</td></tr></tbody></table></div>',
+    '<h2>Почему сектора расположены именно так</h2><p>По часовой стрелке сверху идут: <strong>20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5</strong>. Крупные числа окружены мелкими — например, рядом с 20 стоят 5 и 1, рядом с 19 — 7 и 3. Такая разметка наказывает за неточный бросок.</p>',
+    '<h2>Рекордные подходы</h2><div class="seo-grid three">'+[['Максимум — 180','Три дротика в T20 (60 × 3). Высший возможный подход за три броска.'],['Закрытие 170','Big Fish: T20 → T20 → BULL. Максимум для Double Out.'],['Лег за 9 дротиков','Идеальный лег 501: например, 180 → 180 → 141 (T20, T19, D12).']].map(card).join('')+'</div>'
+   ],
+   faq:[['Сколько максимум очков за 3 дротика?','180 — три попадания в утроение 20 (T20).'],['Сколько очков даёт центр мишени Bull?','Красный центр (Bull) — 50 очков и считается удвоением. Зелёное кольцо вокруг — 25 очков.'],['Какой порядок цифр на мишени дартса?','По часовой стрелке от верха: 20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5.'],['Где самое дорогое место на мишени?','Утроение 20 (T20) даёт 60 очков — это больше, чем центр Bull (50).']]},
+  en:{title:'Dartboard numbers and scoring explained | Checkout Lab',description:'How a dartboard is scored: clockwise sector order, single, double, treble rings, outer bull (25), bullseye (50) and the maximum 180 visit.',
+   eyebrow:'BOARD · SECTORS · POINTS',h1:'Dartboard numbers & scoring',lead:'Dartboard numbers are ordered to punish misses — tiny segments sit right next to 20 and 19. Here is every scoring ring and the standard clockwise sequence.',
+   cta:[['./','Open scorer'],['./darts-board-size.html','Height & dimensions']],
+   aside:`${boardSvg([])}<small style="display:block;margin-top:8px;text-align:center">Standard layout: 20 at top, clockwise 20-1-18-4…</small>`,
+   sections:[
+    '<h2>Dartboard scoring rings</h2><div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>Ring / Zone</th><th>Notation</th><th>Points</th><th>Example (20)</th></tr></thead><tbody><tr><td>Single bed</td><td>S (Single)</td><td>Sector number</td><td>S20 = 20</td></tr><tr><td>Outer narrow ring</td><td>D (Double)</td><td>Number × 2</td><td>D20 = 40</td></tr><tr><td>Inner narrow ring</td><td>T (Treble)</td><td>Number × 3</td><td>T20 = 60</td></tr><tr><td>Outer bull (green)</td><td>25</td><td>25 points</td><td>25</td></tr><tr><td>Bullseye (red)</td><td>BULL (D25)</td><td>50 points (counts as a double)</td><td>BULL = 50</td></tr></tbody></table></div>',
+    '<h2>Clockwise sector order</h2><p>Starting from 20 at the top and moving clockwise: <strong>20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5</strong>. Putting 5 and 1 next to 20 means an off-line dart drops straight from 60 to 1 or 5.</p>',
+    '<h2>Highest scores</h2><div class="seo-grid three">'+[['180 maximum','Three darts in treble 20 (60 × 3). The highest three-dart visit possible.'],['170 checkout','The Big Fish: T20 → T20 → BULL, the biggest Double Out finish.'],['Nine-dart leg','The perfect 501 leg, such as 180 → 180 → 141 (T20, T19, D12).']].map(card).join('')+'</div>'
+   ],
+   faq:[['What is the highest possible score with 3 darts?','180 — three darts in treble 20 (T20).'],['How many points is the bullseye?','The red inner bull is 50 (and counts as a double for Double Out); the green outer ring is 25.'],['What is the clockwise order on a dartboard?','20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5.'],['What is the highest single segment on the board?','Treble 20 (60 points), which is worth 10 points more than the bullseye (50).']]}
+ },
+ 'darts-average.html':{
+  ru:{title:'Средний набор в дартсе (3-Dart Average): калькулятор и уровни | Checkout Lab',description:'Как считается средний набор за 3 дротика (3-Dart Average) в дартс 501, онлайн-калькулятор, таблица уровней игроков, First 9 Avg и процент закрытий.',
+   eyebrow:'СТАТИСТИКА · 3-DART AVG',h1:'Средний набор в дартсе',lead:'3-Dart Average — главный показатель уровня в 301 и 501: сколько очков в среднем игрок набирает за один подход из трёх дротиков. Рассчитайте свой средний ниже или откройте счётчик — он считает статистику автоматически.',
+   cta:[['./','Открыть счётчик'],['./darts-501.html','Правила счёта 501']],
+   aside:'<h3>Формула</h3><p><strong>3-Dart Avg = (Сумма очков ÷ Дротики) × 3</strong>.<br>Если выигран лег 501 за 18 дротиков: <code>501 ÷ 18 × 3 = 83,50</code>.</p>',
+   sections:[
+    '<section class="seo-card avg-calc"><h2>Калькулятор среднего набора</h2><div class="calc-row"><label>Набрано очков<input id="avg-points" type="number" inputmode="numeric" min="1" max="50000" value="501"></label><label>Брошено дротиков<input id="avg-darts" type="number" inputmode="numeric" min="1" max="5000" value="18"></label><button id="avg-go" class="seo-primary" type="button">Рассчитать</button></div><div id="avg-out" class="calc-result"><small>Ваш 3-Dart Average</small><div class="route">83.50</div><p>Уровень: Сильный любитель / полупрофи (18 дротиков на лег 501)</p></div></section>',
+    '<h2>Таблица уровней по среднему набору</h2><div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>3-Dart Avg</th><th>Дротиков на лег 501</th><th>Уровень игрока</th></tr></thead><tbody><tr><td>до 35</td><td>43+</td><td>Новичок</td></tr><tr><td>35–50</td><td>30–42</td><td>Уверенный любитель</td></tr><tr><td>50–65</td><td>23–30</td><td>Клубный игрок</td></tr><tr><td>65–80</td><td>19–23</td><td>Сильный турнирный игрок</td></tr><tr><td>80–95</td><td>16–18</td><td>Профессионал / мастер</td></tr><tr><td>95+</td><td>12–15</td><td>Мировой уровень (PDC)</td></tr></tbody></table></div>',
+    '<h2>First 9 Avg и процент закрытий</h2><p>Помимо общего среднего, в Checkout Lab считаются <strong>Первые 9 (First 9 Avg)</strong> — средний набор за первые 9 дротиков каждого лега, который показывает чистую силу набора до выхода на удвоения, а также <strong>процент закрытий (Checkout %)</strong>.</p><script>(()=>{const p=document.getElementById("avg-points"),d=document.getElementById("avg-darts"),b=document.getElementById("avg-go"),o=document.getElementById("avg-out");const calc=()=>{const pv=Number(p.value),dv=Number(d.value);if(!(pv>0&&dv>0)){o.innerHTML="<small>Ошибка</small><p>Введите положительные очки и дротики.</p>";return;}const a=pv/dv*3,one=pv/dv,tier=a<35?"Новичок":a<50?"Любитель":a<65?"Клубный игрок":a<80?"Сильный игрок":a<95?"Профи":"Мировой уровень (PDC)";o.innerHTML=`<small>Ваш 3-Dart Average</small><div class="route">${a.toFixed(2)}</div><p>Уровень: <strong>${tier}</strong> · 1 дротик: ${one.toFixed(2)} очка</p>`;};b.addEventListener("click",calc);p.addEventListener("input",calc);d.addEventListener("input",calc);})();</script>'
+   ],
+   faq:[['Как посчитать средний набор за 3 дротика?','Разделите сумму засчитанных очков на количество брошенных дротиков и умножьте на 3. Например, 501 за 15 дротиков = 100,20.'],['Какой средний набор считается хорошим?','Для новичка — 35–45, для уверенного клубного игрока — 55–65, уровень профессионалов PDC — 95–105+.'],['Что такое First 9 Avg?','Средний набор за первые три подхода (9 дротиков) в каждом леге — показывает качество набора без учёта промахов на даблах.'],['Учитываются ли переборы (BUST)?','Да: брошенные дротики засчитываются в общее число дротиков, а очки за подход с перебором равны 0.']]},
+  en:{title:'Darts 3-Dart Average calculator & skill levels | Checkout Lab',description:'How 3-dart average works in 501 darts, online 3-dart average calculator, player skill level chart, First 9 Average and checkout percentage.',
+   eyebrow:'STATS · 3-DART AVG',h1:'3-Dart Average calculator',lead:'Three-dart average is the main benchmark in 301 and 501 darts: how many points you score per three darts on average. Calculate yours below or track every leg live in Checkout Lab.',
+   cta:[['./','Open scorer'],['./darts-501.html','501 scoring rules']],
+   aside:'<h3>Formula</h3><p><strong>3-Dart Avg = (Total Points ÷ Darts Thrown) × 3</strong>.<br>Winning a 501 leg in 18 darts equals <code>501 ÷ 18 × 3 = 83.50</code>.</p>',
+   sections:[
+    '<section class="seo-card avg-calc"><h2>Calculate your average</h2><div class="calc-row"><label>Points scored<input id="avg-points" type="number" inputmode="numeric" min="1" max="50000" value="501"></label><label>Darts thrown<input id="avg-darts" type="number" inputmode="numeric" min="1" max="5000" value="18"></label><button id="avg-go" class="seo-primary" type="button">Calculate</button></div><div id="avg-out" class="calc-result"><small>Your 3-Dart Average</small><div class="route">83.50</div><p>Tier: Strong club / semi-pro (18-dart 501 leg)</p></div></section>',
+    '<h2>3-Dart Average skill chart</h2><div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>3-Dart Avg</th><th>Darts per 501 leg</th><th>Player level</th></tr></thead><tbody><tr><td>Under 35</td><td>43+</td><td>Beginner</td></tr><tr><td>35–50</td><td>30–42</td><td>Casual / Pub player</td></tr><tr><td>50–65</td><td>23–30</td><td>Club player</td></tr><tr><td>65–80</td><td>19–23</td><td>Strong league player</td></tr><tr><td>80–95</td><td>16–18</td><td>County / Pro contender</td></tr><tr><td>95+</td><td>12–15</td><td>Tour / PDC elite</td></tr></tbody></table></div>',
+    '<h2>First 9 Avg & Checkout %</h2><p>Alongside your match 3-dart average, Checkout Lab automatically tracks your <strong>First 9 Average</strong> (opening 9 darts per leg before doubles) and your <strong>Checkout %</strong> across every 301 and 501 match.</p><script>(()=>{const p=document.getElementById("avg-points"),d=document.getElementById("avg-darts"),b=document.getElementById("avg-go"),o=document.getElementById("avg-out");const calc=()=>{const pv=Number(p.value),dv=Number(d.value);if(!(pv>0&&dv>0)){o.innerHTML="<small>Invalid input</small><p>Enter positive points and darts.</p>";return;}const a=pv/dv*3,one=pv/dv,tier=a<35?"Beginner":a<50?"Casual / Pub":a<65?"Club player":a<80?"Strong league":a<95?"Pro contender":"PDC elite";o.innerHTML=`<small>Your 3-Dart Average</small><div class="route">${a.toFixed(2)}</div><p>Tier: <strong>${tier}</strong> · Per dart: ${one.toFixed(2)} pts</p>`;};b.addEventListener("click",calc);p.addEventListener("input",calc);d.addEventListener("input",calc);})();</script>'
+   ],
+   faq:[['How is 3-dart average calculated?','Divide your total legal points scored by total darts thrown and multiply by 3. Finishing 501 in 15 darts gives a 100.20 average.'],['What is a good 3-dart average in darts?','Beginners average 35–45, solid club players shoot 55–65, and top PDC professionals routinely average 95–105+.'],['What is First 9 Average?','Your 3-dart average over the first three visits (9 darts) of every leg, measuring pure scoring power before doubles.'],['Do bust visits count in your average?','Yes: the darts thrown still count toward total darts, while points scored on a bust visit are 0.']]}
  }
 
 };
@@ -324,7 +390,7 @@ for(let n=2;n<=170;n++){write(`checkout/${n}.html`,checkoutPage(n,'ru'));write(`
 write('darts-terms.html',termsPage('ru'));write('en/darts-terms.html',termsPage('en'));
 for(const [slug,langs] of Object.entries(GUIDES)){write(slug,guidePage('ru',{slug,...langs.ru}));write(`en/${slug}`,guidePage('en',{slug,...langs.en}));}
 
-const base=['','checkout-table.html','checkout-calculator.html','darts-501.html','darts-301.html','double-out.html','darts-terms.html','darts-cricket.html','darts-training.html','darts-tournament.html','darts-games.html','darts-for-beginners.html','darts-board-size.html','darts-choose.html','darts-rules.html'];
+const base=['','checkout-table.html','checkout-calculator.html','darts-501.html','darts-301.html','double-out.html','darts-terms.html','darts-cricket.html','darts-training.html','darts-tournament.html','darts-games.html','darts-for-beginners.html','darts-board-size.html','darts-choose.html','darts-rules.html','darts-scoring.html','darts-average.html'];
 for(let n=170;n>=2;n--)base.push(`checkout/${n}.html`);
 const urls=[];
 for(const [lang,prefix] of [['ru',''],['en','en/']])for(const p of base){
@@ -332,4 +398,4 @@ for(const [lang,prefix] of [['ru',''],['en','en/']])for(const p of base){
  urls.push(`  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <xhtml:link rel="alternate" hreflang="ru" href="${ru}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ru}"/>\n  </url>`);
 }
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
-console.log(`Built ${169*2} checkout pages, 2 glossary pages, 16 guide pages, sitemap with ${urls.length} URLs`);
+console.log(`Built ${169*2} checkout pages, 2 glossary pages, ${Object.keys(GUIDES).length*2} guide pages, sitemap with ${urls.length} URLs`);

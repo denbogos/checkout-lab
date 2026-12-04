@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Clean-param: mode&train /
 
 Sitemap: https://checkoutlab.ru/sitemap.xml

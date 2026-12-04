@@ -1,0 +1,29 @@
+# Checkout Lab — Online Darts Scorer & Checkout Guide
+
+Checkout Lab (`https://checkoutlab.ru/`) is a free, ad-free, offline-capable Progressive Web App (PWA) for keeping score in darts and looking up Double Out checkout routes in Russian and English.
+
+## Core Web App
+- [Russian Scorer (Primary)](https://checkoutlab.ru/) — 301, 501, custom score, Cricket, Around the Clock, Shanghai, Killer, practice games (Bob's 27, 121 Checkout, doubles, route quiz), 5-level computer opponent, knockout & round-robin tournaments (3–16 players), live stats (3-Dart Average, First 9 Avg, Checkout %, 180s, best leg), voice input and audio caller.
+- [English Scorer](https://checkoutlab.ru/en/) — Full English version sharing the same offline PWA architecture.
+
+## Reference & Calculators (Russian)
+- [Таблица закрытий 2–170](https://checkoutlab.ru/checkout-table.html) — Complete Double Out checkout chart (scores 2–170, including bogey numbers 159, 162, 163, 165, 166, 168, 169).
+- [Калькулятор закрытий](https://checkoutlab.ru/checkout-calculator.html) — Instant Double Out route finder.
+- [Счётчик 501](https://checkoutlab.ru/darts-501.html) · [Счётчик 301](https://checkoutlab.ru/darts-301.html) · [Double Out](https://checkoutlab.ru/double-out.html)
+- [Очки на мишени дартса](https://checkoutlab.ru/darts-scoring.html) — Clockwise board order (`20, 1, 18, 4...`), single/double/treble/bull values.
+- [Калькулятор среднего набора (3-Dart Average)](https://checkoutlab.ru/darts-average.html) — Average calculator, First 9 Avg, skill tiers.
+- [Крикет в дартс](https://checkoutlab.ru/darts-cricket.html) · [Тренировки](https://checkoutlab.ru/darts-training.html) · [Турнир](https://checkoutlab.ru/darts-tournament.html) · [Игры для компании](https://checkoutlab.ru/darts-games.html)
+- [Для начинающих](https://checkoutlab.ru/darts-for-beginners.html) · [Правила 501](https://checkoutlab.ru/darts-rules.html) · [Высота и размеры мишени](https://checkoutlab.ru/darts-board-size.html) · [Выбор дротиков](https://checkoutlab.ru/darts-choose.html) · [Термины дартса](https://checkoutlab.ru/darts-terms.html)
+- Individual checkout guides `https://checkoutlab.ru/checkout/2.html` through `https://checkoutlab.ru/checkout/170.html` (with SVG dartboard target diagram, dart-by-dart steps, miss recovery, alternatives).
+
+## Reference & Calculators (English)
+- [Darts Checkout Table 2–170](https://checkoutlab.ru/en/checkout-table.html)
+- [Checkout Calculator](https://checkoutlab.ru/en/checkout-calculator.html)
+- [501 Scorer](https://checkoutlab.ru/en/darts-501.html) · [301 Scorer](https://checkoutlab.ru/en/darts-301.html) · [Double Out Rules](https://checkoutlab.ru/en/double-out.html)
+- [Dartboard Scoring](https://checkoutlab.ru/en/darts-scoring.html) · [3-Dart Average Calculator](https://checkoutlab.ru/en/darts-average.html)
+- [Cricket Rules](https://checkoutlab.ru/en/darts-cricket.html) · [Practice Games](https://checkoutlab.ru/en/darts-training.html) · [Tournaments](https://checkoutlab.ru/en/darts-tournament.html) · [Party Games](https://checkoutlab.ru/en/darts-games.html)
+- [How to Play Darts](https://checkoutlab.ru/en/darts-for-beginners.html) · [501 Rules](https://checkoutlab.ru/en/darts-rules.html) · [Board Height & Distance](https://checkoutlab.ru/en/darts-board-size.html) · [How to Choose Darts](https://checkoutlab.ru/en/darts-choose.html) · [Darts Terms](https://checkoutlab.ru/en/darts-terms.html)
+- Individual English checkout guides `https://checkoutlab.ru/en/checkout/2.html` through `https://checkoutlab.ru/en/checkout/170.html`.
+
+## Sitemap
+- [XML Sitemap](https://checkoutlab.ru/sitemap.xml)
