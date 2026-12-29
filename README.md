@@ -4,50 +4,66 @@
 
 # Checkout Lab
 
-**Счётчик для дартса 301 / 501 и Cricket в стиле ТВ-трансляции**<br>
-Подсказки закрытий Double Out, игра против компьютера, тренировки, статистика и полноценный офлайн-режим.
+**Счётчик и калькулятор для дартса в стиле ТВ-трансляции**<br>
+301 / 501, Cricket, турниры, бот 5 уровней, студийная озвучка RU/EN, подсказки закрытий 2–170 и полноценный офлайн-режим.
 
 [![Открыть сайт](https://img.shields.io/badge/checkoutlab.ru-%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-c9a24a?style=for-the-badge)](https://checkoutlab.ru/)
 [![English](https://img.shields.io/badge/English-version-3a414c?style=for-the-badge)](https://checkoutlab.ru/en/)
+[![Таблица закрытий](https://img.shields.io/badge/%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F-2%E2%80%93170-b8423a?style=for-the-badge)](https://checkoutlab.ru/checkout-table.html)
 
+[![Version](https://img.shields.io/badge/version-3.7.1-c9a24a)](https://github.com/denbogos/checkout-lab)
 [![Quality](https://github.com/denbogos/checkout-lab/actions/workflows/quality.yml/badge.svg)](https://github.com/denbogos/checkout-lab/actions/workflows/quality.yml)
 ![PWA](https://img.shields.io/badge/PWA-%D0%BE%D1%84%D0%BB%D0%B0%D0%B9%D0%BD-45c08f)
-![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-%D0%B1%D0%B5%D0%B7%20%D1%84%D1%80%D0%B5%D0%B9%D0%BC%D0%B2%D0%BE%D1%80%D0%BA%D0%BE%D0%B2-3a414c)
+![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-0%20dependencies-3a414c)
+![Languages](https://img.shields.io/badge/RU%20%7C%20EN-374%20SEO%20pages-4e79a7)
 
 <br>
 
-<img src="./docs/screenshots/match-desktop.webp" alt="Экран матча на компьютере" width="100%">
+<img src="./docs/screenshots/match-desktop.webp" alt="Checkout Lab — экран матча на компьютере" width="100%">
 
 </div>
+
+<p align="center">
+  <a href="#возможности">Возможности</a> ·
+  <a href="#скриншоты">Скриншоты</a> ·
+  <a href="#как-пользоваться">Как пользоваться</a> ·
+  <a href="#страницы-и-справочник">Справочник</a> ·
+  <a href="#технологии-и-структура">Технологии</a> ·
+  <a href="#разработка">Разработка</a> ·
+  <a href="#english-summary">English</a>
+</p>
 
 ---
 
 ## Возможности
 
+### Игровые режимы и турниры
 | | |
 |---|---|
-| 🎯 **Игры 301 / 501** | и свой стартовый счёт от 2 до 5001, Double Out, Bull разрешён |
-| 👥 **До 8 игроков** | матч до 1–7 легов или сетов, Double In, очередь и смена начинающего в каждом леге |
-| 🏏 **Cricket** | табло отметок 15–20 и Bull, очки, MPR, до 8 игроков |
-| 🕐 **Around the Clock** | по кругу от 1 до 20 и Bull — для одного или компании |
-| 🎲 **Shanghai и Killer** | игры для компании: 7 раундов с мгновенной победой и игра на выбывание с жизнями |
-| 🏆 **Турнир** | сетка на 3–16 игроков: плей-офф или круговой, победители проходят дальше сами |
-| 🤖 **Игра против компьютера** | бот 5 уровней (средний ≈35…95) в 301/501 и Cricket, бросает по настоящей геометрии мишени |
-| 🧭 **Подсказки закрытий** | основной маршрут и запасные варианты; план по дротикам и маршрут на мишени |
-| 📺 **Табло как в трансляции** | леги, средний набор, 180, последний подход, дротики в леге, лучшее закрытие |
-| 🎉 **События 180 / BUST / LEG** | анимированная плашка с именем игрока, звук и вибрация по желанию |
-| 📊 **Статистика** | средний набор, лучший подход и закрытие, 100+, 180 и график подходов |
-| ✏️ **Правка и отмена** | Undo / Redo, исправление или удаление последнего подхода |
-| 🛡️ **Проверка ввода** | невозможные суммы за три дротика, BUST, выбор удвоения при закрытии |
-| 📴 **Офлайн и PWA** | устанавливается на телефон и ПК, работает без интернета |
-| 🏋️ **Тренировка** | квиз «назови закрытие», круг по удвоениям, Bob's 27 и 121 Checkout |
-| 🗂️ **История матчей** | статистика за всё время, экспорт и импорт в файл, быстрый выбор недавних игроков |
-| 🎯 **Ввод по дротикам** | второй режим ввода — каждый дротик (S/D/T, 25, Bull) вместо суммы подхода |
-| 🎙️ **Голос диктора** | записанная озвучка (EN) или голос телефона: очки, 180, перебор и остаток для закрытия |
-| 🗣️ **Ввод голосом** | скажите «сто сорок» — сумма подставится сама |
-| 🏅 **Профиль игрока** | средний набор по неделям, рекорды и 13 достижений |
-| 📤 **Поделиться результатом** | картинка со счётом и статистикой — в Telegram, WhatsApp и т. д. |
-| 🌗 **Две темы и два языка** | тёмная и светлая тема, русский и английский |
+| 🎯 **301 / 501 и свой счёт** | старт от 2 до 5001, Double Out (Bull разрешён), Double In, леги (1–7) и сеты |
+| 🏏 **Cricket** | табло отметок `/`, `X`, `Ⓧ` на 15–20 и Bull, очки и живой MPR |
+| 🕐 **Around the Clock** | по кругу от 1 до 20 и Bull — соло или в компании |
+| 🎲 **Shanghai и Killer** | быстрая игра на 7 раундов с мгновенной победой и выбывание с жизнями |
+| 🏆 **Турнир (3–16 игроков)** | сетка плей-офф или круговой формат, победители проходят дальше автоматически |
+| 🤖 **Бот 5 уровней** | средний ≈35…95 в 301/501 и Cricket, бросает по реальной геометрии мишени |
+
+### Умный счётчик, подсказки и статистика
+| | |
+|---|---|
+| 🧭 **Подсказки закрытий 2–170** | основной маршрут, запасные варианты, план по дротикам и подсветка на мишени |
+| 🧮 **Калькулятор в матче** | выдвижная панель: посчитает сумму дротиков (с подстановкой в подход) и найдёт закрытие |
+| 📺 **Табло как в трансляции** | леги, средний набор, 180, последний подход, дротики в леге, компактный вид на 4 игроков |
+| 📊 **Статистика и профиль** | `3-Dart Avg`, `First 9 Avg`, `Checkout %`, 100+/180, график подходов, прогресс по неделям и 13 достижений |
+| 🎉 **События 180 / BUST / LEG** | анимированная плашка, Undo / Redo, правка последнего подхода, проверка невозможных сумм |
+| 🗂️ **История и экспорт** | локальное хранение всех матчей, экспорт/импорт в файл, карточка результата для Telegram и мессенджеров |
+
+### Голос, интерфейс и офлайн
+| | |
+|---|---|
+| 🎙️ **Студийная озвучка RU / EN** | 187 записанных клипов **RU** (Yandex SpeechKit, голос `ermil`) и 187 **EN** (Piper `en-GB alan`) |
+| 🗣️ **Ввод голосом и по дротикам** | скажите «сто сорок» или переключайтесь на поодиночный ввод секторов `S / D / T / 25 / BULL` |
+| 📴 **Офлайн и PWA** | устанавливается на телефон и ПК, работает без интернета, экран не гаснет (`Wake Lock API`) |
+| 🌗 **Две темы и два языка** | тёмная и светлая тема, мгновенное переключение RU / EN |
 
 ## Скриншоты
 
@@ -55,12 +71,12 @@
   <tr>
     <td width="30%" valign="top"><img src="./docs/screenshots/match-mobile.webp" alt="Матч на телефоне"><br><sub><b>Телефон</b> — весь матч на одном экране, крупная клавиатура</sub></td>
     <td valign="top">
-      <img src="./docs/screenshots/setup.webp" alt="Новая игра"><br><sub><b>Новая игра</b> — режим, игроки и число легов</sub><br><br>
-      <img src="./docs/screenshots/stats.webp" alt="Статистика"><br><sub><b>Статистика</b> — средний набор и график подходов</sub>
+      <img src="./docs/screenshots/setup.webp" alt="Новая игра"><br><sub><b>Новая игра</b> — режим, игроки, бот и число легов</sub><br><br>
+      <img src="./docs/screenshots/stats.webp" alt="Статистика"><br><sub><b>Статистика</b> — 3-Dart Avg, First 9, Checkout % и график подходов</sub>
     </td>
   </tr>
   <tr>
-    <td colspan="2"><img src="./docs/screenshots/table.webp" alt="Таблица закрытий"><br><sub><b>Таблица закрытий 2–170</b> — поиск по остатку, основной маршрут и варианты</sub></td>
+    <td colspan="2"><img src="./docs/screenshots/table.webp" alt="Таблица закрытий"><br><sub><b>Таблица закрытий 2–170</b> — мгновенный поиск по остатку, основной маршрут и варианты</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="./docs/screenshots/match-light.webp" alt="Светлая тема"><br><sub><b>Светлая тема</b></sub></td>
@@ -69,73 +85,70 @@
 
 ## Как пользоваться
 
-1. Откройте [checkoutlab.ru](https://checkoutlab.ru/), выберите **301**, **501** или свой счёт.
-2. Добавьте игроков и число легов для победы, нажмите **«Начать матч»**.
-3. После каждого подхода вводите сумму трёх дротиков.
+1. Откройте [checkoutlab.ru](https://checkoutlab.ru/), выберите **301**, **501**, **Cricket** или свой счёт.
+2. Добавьте от 1 до 8 игроков (или выберите бота), укажите число легов/сетов и нажмите **«Начать матч»**.
+3. Вводите сумму трёх дротиков после каждого подхода — или включите ввод по каждому дротику.
 
-**На компьютере** — наберите сумму и нажмите <kbd>Enter</kbd>.
-<kbd>Ctrl</kbd> + <kbd>Z</kbd> отменяет подход, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> возвращает.
+- **Компьютер:** цифры + <kbd>Enter</kbd>; <kbd>Ctrl</kbd> + <kbd>Z</kbd> отменяет подход, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> возвращает.
+- **Телефон:** крупная клавиатура и быстрые суммы (`26, 41, 45, 60, 81, 85, 100, 140, 180`). Тап по игроку открывает его выход на закрытие. Режим **«У мишени»** разворачивает матч на весь экран и не даёт экрану гаснуть.
 
-**На телефоне** — крупная клавиатура и быстрые суммы (26, 41, 45, 60, 81, 85, 100, 140, 180).
-Нажмите на игрока в табло, чтобы посмотреть его выход на закрытие.
-Режим **«У мишени»** открывает матч на весь экран, а экран не гаснет во время игры.
-
-## Обозначения
+### Обозначения
 
 | Метка | Значение |
 |---|---|
-| `S20` | одиночный сектор 20 |
-| `D20` | удвоение 20 — 40 очков |
-| `T20` | утроение 20 — 60 очков |
-| `BULL` | внутренний Bull — 50 очков, считается удвоением |
+| `S20` | одиночный сектор 20 (20 очков) |
+| `D20` | удвоение 20 (40 очков) |
+| `T20` | утроение 20 (60 очков) |
+| `25` | внешний Bull (зелёное кольцо, 25 очков) |
+| `BULL` | внутренний Bull (50 очков, считается удвоением) |
 
-В маршрутах с двумя утроениями первым идёт большее: `T20 › T19 › D20`.
-Остатки **169, 168, 166, 165, 163, 162, 159** нельзя закрыть за три дротика — приложение подсказывает, как подготовить следующий подход.
+В маршрутах с двумя утроениями первым идёт большее (`T20 › T19 › D20`).
+Остатки **169, 168, 166, 165, 163, 162, 159** (*bogey numbers*) нельзя закрыть за три дротика — приложение подсказывает подготовку следующего подхода.
 
-## Страницы сайта
+## Страницы и справочник
+
+Всего на сайте **374 индексируемых URL** на русском и английском (`canonical`, `hreflang`, JSON-LD `FAQPage` / `BreadcrumbList` / `HowTo`, авто-ping **IndexNow**):
 
 | Русский | English |
 |---|---|
-| [Счётчик 301 / 501](https://checkoutlab.ru/) | [Darts scorer](https://checkoutlab.ru/en/) |
-| [Таблица закрытий 2–170](https://checkoutlab.ru/checkout-table.html) | [Checkout table](https://checkoutlab.ru/en/checkout-table.html) |
+| [Счётчик 301 / 501 / Cricket](https://checkoutlab.ru/) | [Online darts scorer](https://checkoutlab.ru/en/) |
+| [Таблица закрытий 2–170](https://checkoutlab.ru/checkout-table.html) | [Checkout table 2–170](https://checkoutlab.ru/en/checkout-table.html) |
 | [Калькулятор закрытий](https://checkoutlab.ru/checkout-calculator.html) | [Checkout calculator](https://checkoutlab.ru/en/checkout-calculator.html) |
-| [Счётчик 501](https://checkoutlab.ru/darts-501.html) · [301](https://checkoutlab.ru/darts-301.html) | [501](https://checkoutlab.ru/en/darts-501.html) · [301](https://checkoutlab.ru/en/darts-301.html) |
-| [Правила Double Out](https://checkoutlab.ru/double-out.html) | [Double Out rules](https://checkoutlab.ru/en/double-out.html) |
-| [Крикет в дартс](https://checkoutlab.ru/darts-cricket.html) | [Cricket darts](https://checkoutlab.ru/en/darts-cricket.html) |
-| [Тренировки в дартс](https://checkoutlab.ru/darts-training.html) | [Darts practice games](https://checkoutlab.ru/en/darts-training.html) |
-| [Игры: Shanghai, Killer, Double In](https://checkoutlab.ru/darts-games.html) | [Darts games](https://checkoutlab.ru/en/darts-games.html) |
-| [Турнир по дартсу](https://checkoutlab.ru/darts-tournament.html) | [Darts tournament](https://checkoutlab.ru/en/darts-tournament.html) |
-| [Термины дартса](https://checkoutlab.ru/darts-terms.html) | [Darts terms](https://checkoutlab.ru/en/darts-terms.html) |
-| [Закрытие 170](https://checkoutlab.ru/checkout/170.html) … [2](https://checkoutlab.ru/checkout/2.html) — страница на каждый остаток | [170 checkout](https://checkoutlab.ru/en/checkout/170.html) … |
+| [Счётчик 501](https://checkoutlab.ru/darts-501.html) · [301](https://checkoutlab.ru/darts-301.html) | [501 scorer](https://checkoutlab.ru/en/darts-501.html) · [301 scorer](https://checkoutlab.ru/en/darts-301.html) |
+| [Правила дартса 501](https://checkoutlab.ru/darts-rules.html) · [Double Out](https://checkoutlab.ru/double-out.html) | [501 rules](https://checkoutlab.ru/en/darts-rules.html) · [Double Out](https://checkoutlab.ru/en/double-out.html) |
+| [Для начинающих](https://checkoutlab.ru/darts-for-beginners.html) · [Очки на мишени](https://checkoutlab.ru/darts-scoring.html) | [How to play darts](https://checkoutlab.ru/en/darts-for-beginners.html) · [Dartboard scoring](https://checkoutlab.ru/en/darts-scoring.html) |
+| [Калькулятор 3-Dart Avg](https://checkoutlab.ru/darts-average.html) · [Крикет](https://checkoutlab.ru/darts-cricket.html) | [3-Dart Average calculator](https://checkoutlab.ru/en/darts-average.html) · [Cricket darts](https://checkoutlab.ru/en/darts-cricket.html) |
+| [Тренировки](https://checkoutlab.ru/darts-training.html) · [Игры для компании](https://checkoutlab.ru/darts-games.html) | [Practice games](https://checkoutlab.ru/en/darts-training.html) · [Party games](https://checkoutlab.ru/en/darts-games.html) |
+| [Турнирная сетка](https://checkoutlab.ru/darts-tournament.html) · [Термины](https://checkoutlab.ru/darts-terms.html) | [Tournament bracket](https://checkoutlab.ru/en/darts-tournament.html) · [Darts glossary](https://checkoutlab.ru/en/darts-terms.html) |
+| [Размеры и высота мишени](https://checkoutlab.ru/darts-board-size.html) | [Dartboard height & distance](https://checkoutlab.ru/en/darts-board-size.html) |
+| [Как выбрать мишень](https://checkoutlab.ru/darts-board-choose.html) · [Выбор дротиков](https://checkoutlab.ru/darts-choose.html) | [How to choose a dartboard](https://checkoutlab.ru/en/darts-board-choose.html) · [Choosing darts](https://checkoutlab.ru/en/darts-choose.html) |
+| [Закрытие 170](https://checkoutlab.ru/checkout/170.html) … [2](https://checkoutlab.ru/checkout/2.html) (169 страниц) | [170 checkout](https://checkoutlab.ru/en/checkout/170.html) … [2](https://checkoutlab.ru/en/checkout/2.html) (169 pages) |
 
-У каждой страницы свой canonical, `hreflang` и мета-теги для поисковиков.
-После каждого обновления `main` workflow **IndexNow** сообщает Яндексу и Bing, какие страницы изменились.
+## Технологии и структура
 
-## Технологии
+Ноль фреймворков и сборщиков — сайт работает прямо из файлов репозитория на **GitHub Pages**.
 
-Без фреймворков и сборки — сайт работает прямо из файлов репозитория.
+- **HTML, CSS, Vanilla JS** (0 runtime-зависимостей)
+- **Service Worker** и Web App Manifest — полноценный офлайн и установка на домашний экран
+- **Screen Wake Lock API**, **Web Audio API**, **Vibration API**, Speech Recognition (голосовой ввод)
+- Локальные шрифты **Oswald** и **Roboto Condensed** (SIL OFL) — загружаются без сторонних CDN
+- Озвучка: **RU** — [Yandex SpeechKit](https://yandex.cloud/services/speechkit) (`ermil`), **EN** — [Piper](https://github.com/rhasspy/piper) (`en-GB alan`)
+- CI: тесты логики и статического сайта (`quality.yml`), генерация озвучки (`caller-voice.yml`), отправка изменений в Яндекс/Bing (`indexnow.yml`)
 
-- **HTML, CSS, Vanilla JavaScript**
-- **Service Worker** и Web App Manifest — установка и офлайн-режим
-- **Screen Wake Lock API** — экран не гаснет во время матча
-- **Web Audio** и Vibration API — звук и отклик
-- Шрифты **Oswald** и **Roboto Condensed** лежат в репозитории, чтобы работать без интернета
-- Английская озвучка сгенерирована синтезатором [Piper](https://github.com/rhasspy/piper), голос en-GB «alan» (датасет Mycroft Mimic 3)
-- Хостинг — **GitHub Pages**
-
-```
+```text
 ├── index.html            приложение (RU), en/index.html — EN
-├── app.js                логика матча, закрытия и интерфейс
-├── styles.css            дизайн-система: темы, табло, телефон
-├── i18n.js               перевод интерфейса на английский
-├── audio-engine.js       звуки событий
-├── sw.js                 офлайн-кэш
-├── checkout-table.html   таблица закрытий 2–170
-├── *.html + seo.css      справочные страницы
-├── checkout/             страницы закрытий 2–170 (генерируются)
-├── tools/                генератор SEO-страниц, sitemap и IndexNow
-├── fonts/                Oswald и Roboto Condensed (SIL OFL)
-└── tests/                тесты логики игры и сайта
+├── app.js                логика матчей, бота, турниров, калькулятора и UI
+├── styles.css            дизайн-система: тёмная/светлая темы, ТВ-табло, мобильный UI
+├── i18n.js               локализация интерфейса (RU / EN)
+├── audio-engine.js       воспроизведение звуков и голоса диктора
+├── audio/                студийная озвучка (ru/ и en/, по 187 mp3)
+├── sw.js                 Service Worker и офлайн-кэш
+├── checkout-table.html   таблица закрытий 2–170 (+ en/)
+├── *.html + seo.css      справочник, калькуляторы и гайды (+ en/)
+├── checkout/             169 страниц закрытий 2–170 (+ en/checkout/)
+├── tools/                генератор SEO-страниц, sitemap.xml, озвучки и IndexNow
+├── tests/                тесты игровой логики и SEO/PWA-инвариантов
+└── docs/                 скриншоты и SEO-план
 ```
 
 ## Разработка
@@ -144,22 +157,36 @@
 # локальный сервер
 npx http-server -c-1 .
 
-# пересобрать страницы закрытий и sitemap
+# пересобрать страницы закрытий, гайды, словарь и sitemap.xml
 npm run build:seo
 
-# тесты
+# прогон тестов и проверки синтаксиса
 npm test
-node --check app.js && node --check sw.js
+node --check app.js && node --check sw.js && node --check i18n.js && node --check audio-engine.js
 ```
 
-Тесты запускаются в GitHub Actions на каждый push и pull request.
-
-> При изменении стилей или скриптов увеличьте версию кэша в `sw.js` (`CACHE=…`) и в `tests/static-site.test.mjs`, иначе у пользователей останется старая версия из офлайн-кэша.
+> При изменении стилей, скриптов или кэшируемых файлов обновите версию `CACHE` в `sw.js` и в `tests/static-site.test.mjs`, чтобы у пользователей сразу обновился офлайн-кэш.
 
 ## Развёртывание
 
-Сайт публикуется из ветки **`main`** через GitHub Pages на домене **[checkoutlab.ru](https://checkoutlab.ru/)**.
-Файлы `CNAME`, `robots.txt`, `sitemap.xml` и файлы подтверждения поисковых систем должны оставаться в корне репозитория.
+Публикуется из ветки **`main`** через **GitHub Pages** на домене **[checkoutlab.ru](https://checkoutlab.ru/)**.
+Изменения вносятся через защищённые ветки и Pull Request. Корневые файлы `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt` и файлы подтверждения поисковиков должны оставаться на месте.
+
+## Поддержать проект
+
+Если Checkout Lab помогает вашим матчам и тренировкам — можно поддержать разработку:
+- **Карта / СБП (CloudTips):** [pay.cloudtips.ru/p/e2533622](https://pay.cloudtips.ru/p/e2533622)
+- Внутри приложения также есть кнопка **«Поддержать проект»** с QR-кодами USDT (TRC20 / TON).
+
+---
+
+<h2 id="english-summary">English Summary</h2>
+
+**Checkout Lab** ([checkoutlab.ru/en/](https://checkoutlab.ru/en/)) is a zero-dependency, offline-first PWA darts score keeper built with plain HTML, CSS and Vanilla JavaScript:
+
+- **Modes:** 301 / 501 / custom score (Double Out, Double In, legs & sets), Cricket (MPR), Around the Clock, Shanghai, Killer, Knockout & Round-Robin tournaments (3–16 players), and a realistic 5-level computer opponent.
+- **Practice & Stats:** Bob's 27, 121 Checkout, doubles round, checkout quiz, live 3-Dart Average, First 9 Avg, Checkout %, history & JSON export.
+- **Extras:** In-match dart calculator, voice input, studio caller packs (RU & EN), board target diagrams for checkouts 2–170, dark/light themes, 374 bilingual SEO pages.
 
 ---
 

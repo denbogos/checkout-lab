@@ -1,5 +1,15 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /tools/
+Disallow: /tests/
+Disallow: /README.md
+Disallow: /AGENTS.md
+Disallow: /SEO-UPDATE.txt
+Disallow: /package.json
+
+User-agent: Yandex
+Allow: /
 Clean-param: mode&train /
 
 Sitemap: https://checkoutlab.ru/sitemap.xml
