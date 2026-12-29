@@ -39,7 +39,7 @@ test('score event labels are localized in English',()=>{
 
 test('service worker caches only successful same-origin responses',()=>{
  const source=readFileSync(resolve(root,'sw.js'),'utf8');
- assert.match(source,/CACHE=`\$\{CACHE_PREFIX\}v3\.7\.1`/);
+ assert.match(source,/CACHE=`\$\{CACHE_PREFIX\}v3\.7\.2`/);
  assert.match(source,/url\.origin!==self\.location\.origin/);
  assert.match(source,/response\?\.status===200&&response\.type==='basic'/);
  assert.match(source,/path\.startsWith\('\/en\/'\)\?'\/en\/index\.html':'\/index\.html'/);
@@ -87,14 +87,18 @@ test('every checkout page 2–170 exists in both languages and matches the app r
  assert.match(readFileSync(resolve(root,'checkout/169.html'),'utf8'),/Нет закрытия/);
 });
 
-test('sitemap lists every checkout page in both languages',()=>{
+test('sitemap prioritizes core pages and keeps key checkouts indexed',()=>{
  const sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
- for(const url of ['https://checkoutlab.ru/checkout/121.html','https://checkoutlab.ru/en/checkout/121.html','https://checkoutlab.ru/darts-terms.html','https://checkoutlab.ru/darts-scoring.html','https://checkoutlab.ru/en/darts-average.html','https://checkoutlab.ru/darts-board-choose.html','https://checkoutlab.ru/en/darts-board-choose.html'])assert.match(sitemap,new RegExp(`<loc>${url.replace(/[.]/g,'\\.')}</loc>`));
- assert.equal((sitemap.match(/<url>/g)||[]).length,374,'sitemap URL count');
+ for(const url of ['https://checkoutlab.ru/checkout/32.html','https://checkoutlab.ru/checkout/40.html','https://checkoutlab.ru/checkout/121.html','https://checkoutlab.ru/en/checkout/121.html','https://checkoutlab.ru/darts-terms.html','https://checkoutlab.ru/darts-scoring.html','https://checkoutlab.ru/en/darts-average.html','https://checkoutlab.ru/darts-board-choose.html','https://checkoutlab.ru/en/darts-board-choose.html'])assert.match(sitemap,new RegExp(`<loc>${url.replace(/[.]/g,'\\.')}</loc>`));
+ for(const excluded of ['checkout/2.html','en/checkout/2.html','checkout/39.html','en/checkout/39.html'])assert.doesNotMatch(sitemap,new RegExp(`<loc>https://checkoutlab\\.ru/${excluded.replace(/[.]/g,'\\.')}</loc>`));
+ const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(locs.length,300,'sitemap URL count');
+ assert.ok(locs.slice(0,36).every(u=>!/\/checkout\//.test(u)),'core RU+EN pages must precede checkout pages in sitemap');
+ for(const m of sitemap.matchAll(/hreflang="x-default" href="([^"]+)"/g))assert.match(m[1],/^https:\/\/checkoutlab\.ru\/en\//,'sitemap x-default must point to EN');
  assert.equal(existsSync(resolve(root,'llms.txt')),true,'llms.txt exists');
 });
 
-test('SEO hygiene: single H1 on homepages, no duplicate meta tags, breadcrumbs on glossary, new board guide cached',()=>{
+test('SEO hygiene: single H1 on homepages, x-default EN, noindex low-value checkouts, no duplicate meta tags',()=>{
  for(const file of ['index.html','en/index.html']){
   const html=readFileSync(resolve(root,file),'utf8');
   assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,`${file} must have exactly one <h1>`);
@@ -107,6 +111,14 @@ test('SEO hygiene: single H1 on homepages, no duplicate meta tags, breadcrumbs o
   assert.ok((html.match(/property="og:image"/g)||[]).length<=1,`${file} duplicate og:image`);
   assert.ok((html.match(/name="twitter:card"/g)||[]).length<=1,`${file} duplicate twitter:card`);
   assert.ok((html.match(/"@type":"BreadcrumbList"/g)||[]).length<=1,`${file} duplicate BreadcrumbList`);
+  const xd=html.match(/hreflang="x-default" href="([^"]+)"/);
+  assert.ok(xd&&xd[1].startsWith('https://checkoutlab.ru/en/'),`${file} x-default must point to /en/`);
+ }
+ for(const file of ['checkout/2.html','en/checkout/39.html']){
+  assert.match(readFileSync(resolve(root,file),'utf8'),/<meta name="robots" content="noindex,follow">/,`${file} must be noindex,follow`);
+ }
+ for(const file of ['checkout/32.html','checkout/40.html','checkout/170.html','en/darts-301.html','en/double-out.html']){
+  assert.match(readFileSync(resolve(root,file),'utf8'),/<meta name="robots" content="index,follow">/,`${file} must be index,follow`);
  }
  for(const file of ['darts-terms.html','en/darts-terms.html']){
   assert.match(readFileSync(resolve(root,file),'utf8'),/"@type":"BreadcrumbList"/,`${file} needs BreadcrumbList`);

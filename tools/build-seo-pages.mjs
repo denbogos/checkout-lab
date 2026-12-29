@@ -35,15 +35,15 @@ const FOOT={
 function footer(lang,home){const [cap,links]=FOOT[lang];return `<nav class="seo-foot" aria-label="${cap}"><span>${cap}:</span>${links.map(([h,t])=>`<a href="${home}${h}">${t}</a>`).join('')}<a href="${home}">${lang==='ru'?'Счётчик дартса':'Darts scorer'}</a></nav>`;}
 
 // path: site-relative path of the page, e.g. "checkout/121.html" or "en/checkout/121.html"
-function page({lang,path,altPath,title,description,body,jsonld=[]}){
+function page({lang,path,altPath,title,description,body,jsonld=[],robots='index,follow'}){
  const depth=path.split('/').length-1,root='../'.repeat(depth)||'./',home=lang==='en'?(depth?'../'.repeat(depth-1):'./'):root;
  const t=T[lang],ru=lang==='ru'?path:altPath,en=lang==='en'?path:altPath;
  const self=path.split('/').pop();
  const links=t.nav.map(([href,label])=>`<a href="${home}${href}"${self===href&&depth===(lang==='en'?1:0)?' class="active" aria-current="page"':''}>${label}</a>`).join('');
  const langHref=root+(lang==='ru'?en:ru);
- return `<!doctype html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111316"><meta name="robots" content="index,follow">
+ return `<!doctype html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111316"><meta name="robots" content="${robots}">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${path}"><link rel="alternate" hreflang="ru" href="${SITE}${ru}"><link rel="alternate" hreflang="en" href="${SITE}${en}"><link rel="alternate" hreflang="x-default" href="${SITE}${ru}">
+<link rel="canonical" href="${SITE}${path}"><link rel="alternate" hreflang="ru" href="${SITE}${ru}"><link rel="alternate" hreflang="en" href="${SITE}${en}"><link rel="alternate" hreflang="x-default" href="${SITE}${en}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Checkout Lab"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:locale" content="${t.locale}"><meta property="og:locale:alternate" content="${lang==='ru'?'en_US':'ru_RU'}">
 <meta property="og:image" content="${SITE}og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t.ogAlt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${SITE}og-image.jpg">
 <link rel="icon" href="${root}favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="${root}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${root}icon-192.png"><link rel="preload" href="${root}fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>${lang==='ru'?`<link rel="preload" href="${root}fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>`:''}<link rel="preload" href="${root}fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>${lang==='ru'?`<link rel="preload" href="${root}fonts/roboto-condensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>`:''}<link rel="stylesheet" href="${root}styles.css"><link rel="stylesheet" href="${root}seo.css"><script src="/metrika.js" async></script>
@@ -98,6 +98,7 @@ function doubleNote(fin,lang){const ru=lang==='ru';if(!fin?.isDouble)return'';if
  let h=v/2,chain=[];while(h%2===0){h/=2;chain.push(`D${h}`);}
  return ru?`${fin.label} = ${v} очков.${chain.length?` Удобное удвоение: если попасть в одиночный, остаётся чётное число и можно продолжать — ${[fin.label,...chain].join(' → ')}.`:' После промаха в одиночный останется нечётное число, поэтому опытные игроки стараются оставлять D20, D16 или D8.'}`:`${fin.label} is worth ${v}.${chain.length?` A forgiving double: a single leaves another even score, so you can keep going — ${[fin.label,...chain].join(' → ')}.`:' A single here leaves an odd number, which is why players prefer leaving D20, D16 or D8.'}`;}
 function checkoutPage(n,lang){
+ const robots=(n<=40&&n!==32&&n!==40)?'noindex,follow':'index,follow';
  const ru=lang==='ru',path=`${ru?'':'en/'}checkout/${n}.html`,altPath=`${ru?'en/':''}checkout/${n}.html`;
  const routes=app.checkoutRoutes(n,3,4),bogey=app.BOGEY.has(n)||!routes.length;
  const main=routes[0];
@@ -141,7 +142,7 @@ ${popHtml}
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
  ];
  if(!bogey){jsonld.push({'@context':'https://schema.org','@type':'HowTo',name:ru?`Как закрыть ${n} в дартсе`:`How to check out ${n} in darts`,totalTime:'PT10S',step:main.map((h,i)=>({'@type':'HowToStep',position:i+1,name:h.label,text:describe(h,lang)}))});}
- return page({lang,path,altPath,title,description,body,jsonld});
+ return page({lang,path,altPath,title,description,body,jsonld,robots});
 }
 
 /* ---------- glossary ---------- */
@@ -417,12 +418,13 @@ for(let n=2;n<=170;n++){write(`checkout/${n}.html`,checkoutPage(n,'ru'));write(`
 write('darts-terms.html',termsPage('ru'));write('en/darts-terms.html',termsPage('en'));
 for(const [slug,langs] of Object.entries(GUIDES)){write(slug,guidePage('ru',{slug,...langs.ru}));write(`en/${slug}`,guidePage('en',{slug,...langs.en}));}
 
-const base=['','checkout-table.html','checkout-calculator.html','darts-501.html','darts-301.html','double-out.html','darts-terms.html','darts-cricket.html','darts-training.html','darts-tournament.html','darts-games.html','darts-for-beginners.html','darts-board-size.html','darts-board-choose.html','darts-choose.html','darts-rules.html','darts-scoring.html','darts-average.html'];
-for(let n=170;n>=2;n--)base.push(`checkout/${n}.html`);
+const core=['','checkout-table.html','checkout-calculator.html','darts-501.html','darts-301.html','double-out.html','darts-terms.html','darts-cricket.html','darts-training.html','darts-tournament.html','darts-games.html','darts-for-beginners.html','darts-board-size.html','darts-board-choose.html','darts-choose.html','darts-rules.html','darts-scoring.html','darts-average.html'];
+const checkouts=[];
+for(let n=170;n>=2;n--)if(n>40||n===32||n===40)checkouts.push(`checkout/${n}.html`);
 const urls=[];
-for(const [lang,prefix] of [['ru',''],['en','en/']])for(const p of base){
+for(const list of [core,checkouts])for(const [lang] of [['ru'],['en']])for(const p of list){
  const ru=SITE+p,en=SITE+'en/'+p,loc=lang==='ru'?ru:en;
- urls.push(`  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <xhtml:link rel="alternate" hreflang="ru" href="${ru}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ru}"/>\n  </url>`);
+ urls.push(`  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <xhtml:link rel="alternate" hreflang="ru" href="${ru}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>\n  </url>`);
 }
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 console.log(`Built ${169*2} checkout pages, 2 glossary pages, ${Object.keys(GUIDES).length*2} guide pages, sitemap with ${urls.length} URLs`);
