@@ -71,6 +71,7 @@ const exact={
 'первые 9':'first 9 avg',
 'закрытия':'checkout %',
 'закрытия %':'checkout %',
+'180 / Закр.':'180 / CO',
 'Очки и сектора мишени':'Dartboard scoring',
 'Калькулятор среднего набора':'3-dart average calculator'
 };
