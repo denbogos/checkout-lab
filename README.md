@@ -11,11 +11,11 @@
 [![English](https://img.shields.io/badge/English-version-3a414c?style=for-the-badge)](https://checkoutlab.ru/en/)
 [![Таблица закрытий](https://img.shields.io/badge/%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F-2%E2%80%93170-b8423a?style=for-the-badge)](https://checkoutlab.ru/checkout-table.html)
 
-[![Version](https://img.shields.io/badge/version-3.7.1-c9a24a)](https://github.com/denbogos/checkout-lab)
+[![Version](https://img.shields.io/badge/version-3.8.0-c9a24a)](https://github.com/denbogos/checkout-lab)
 [![Quality](https://github.com/denbogos/checkout-lab/actions/workflows/quality.yml/badge.svg)](https://github.com/denbogos/checkout-lab/actions/workflows/quality.yml)
 ![PWA](https://img.shields.io/badge/PWA-%D0%BE%D1%84%D0%BB%D0%B0%D0%B9%D0%BD-45c08f)
 ![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-0%20dependencies-3a414c)
-![Languages](https://img.shields.io/badge/RU%20%7C%20EN-374%20SEO%20pages-4e79a7)
+![Languages](https://img.shields.io/badge/RU%20%7C%20EN-300%20indexed%20pages-4e79a7)
 
 <br>
 
@@ -50,11 +50,11 @@
 ### Умный счётчик, подсказки и статистика
 | | |
 |---|---|
-| 🧭 **Подсказки закрытий 2–170** | основной маршрут, запасные варианты, план по дротикам и подсветка на мишени |
+| 🧭 **Подсказки закрытий 2–170** | основной маршрут, запасные варианты, план по дротикам и контрастная мишень с пинами `1/2/3` и интерактивной подсветкой сектора |
 | 🧮 **Калькулятор в матче** | выдвижная панель: посчитает сумму дротиков (с подстановкой в подход) и найдёт закрытие |
-| 📺 **Табло как в трансляции** | леги, средний набор, 180, последний подход, дротики в леге, компактный вид на 4 игроков |
+| 📺 **Табло как в трансляции** | плавный индикатор хода, строка телеметрии (`Avg`, последний подход, дротики, `180 / Закр.`), компактный вид на 4 игроков без скролла |
 | 📊 **Статистика и профиль** | `3-Dart Avg`, `First 9 Avg`, `Checkout %`, 100+/180, график подходов, прогресс по неделям и 13 достижений |
-| 🎉 **События 180 / BUST / LEG** | анимированная плашка, Undo / Redo, правка последнего подхода, проверка невозможных сумм |
+| 🎉 **События 180 / BUST / LEG** | прокрутка счёта, вспышка сцены и искры на `180`, Undo / Redo, правка последнего подхода, проверка невозможных сумм |
 | 🗂️ **История и экспорт** | локальное хранение всех матчей, экспорт/импорт в файл, карточка результата для Telegram и мессенджеров |
 
 ### Голос, интерфейс и офлайн
@@ -107,7 +107,7 @@
 
 ## Страницы и справочник
 
-Всего на сайте **374 индексируемых URL** на русском и английском (`canonical`, `hreflang`, JSON-LD `FAQPage` / `BreadcrumbList` / `HowTo`, авто-ping **IndexNow**):
+Всего на сайте **300 индексируемых URL** в `sitemap.xml` на русском и английском (`canonical`, `hreflang`, JSON-LD `FAQPage` / `BreadcrumbList` / `HowTo`, авто-ping **IndexNow**):
 
 | Русский | English |
 |---|---|
@@ -186,7 +186,7 @@ node --check app.js && node --check sw.js && node --check i18n.js && node --chec
 
 - **Modes:** 301 / 501 / custom score (Double Out, Double In, legs & sets), Cricket (MPR), Around the Clock, Shanghai, Killer, Knockout & Round-Robin tournaments (3–16 players), and a realistic 5-level computer opponent.
 - **Practice & Stats:** Bob's 27, 121 Checkout, doubles round, checkout quiz, live 3-Dart Average, First 9 Avg, Checkout %, history & JSON export.
-- **Extras:** In-match dart calculator, voice input, studio caller packs (RU & EN), board target diagrams for checkouts 2–170, dark/light themes, 374 bilingual SEO pages.
+- **Extras:** In-match dart calculator, voice input, studio caller packs (RU & EN), interactive target diagrams with numbered `1/2/3` pins for checkouts 2–170, broadcast telemetry & motion, dark/light themes, 300 indexed bilingual SEO pages.
 
 ---
 
